@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: emotion-museum-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: emotion-museum
+    networks:
+      - emotion-museum-network
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: emotion-museum-backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongodb
+    environment:
+      - NODE_ENV=production
+      - MONGO_URI=mongodb://mongodb:27017/emotion-museum
+      - PORT=5000
+      - FRONTEND_URL=http://localhost:80
+      - JWT_SECRET=${JWT_SECRET:-emotion-museum-jwt-secret-key}
+      - PRIVATE_KEY=${PRIVATE_KEY:-0x0000000000000000000000000000000000000000000000000000000000000000}
+      - RPC_URL=${RPC_URL:-https://rpc.testnet.example.com}
+      - CONTRACT_ADDRESS=${CONTRACT_ADDRESS:-0x0000000000000000000000000000000000000000}
+      - IPFS_API_URL=${IPFS_API_URL:-https://ipfs.infura.io:5001/api/v0}
+      - PINATA_API_KEY=${PINATA_API_KEY:-your-pinata-api-key}
+      - PINATA_API_SECRET=${PINATA_API_SECRET:-your-pinata-api-secret}
+    volumes:
+      - ./server:/app/server
+      - ./config:/app/config
+      - ./middleware:/app/middleware
+      - ./models:/app/models
+      - ./routes:/app/routes
+    networks:
+      - emotion-museum-network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: emotion-museum-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - emotion-museum-network
+
+volumes:
+  mongodb_data:
+    driver: local
+
+networks:
+  emotion-museum-network:
+    driver: bridge

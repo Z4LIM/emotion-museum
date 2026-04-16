@@ -1,0 +1,891 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-color: #7C3AED;
+  --secondary-color: #F59E0B;
+  --archive-color: #6B7280;
+  --farewell-color: #10B981;
+  --bg-color: #F9FAFB;
+  --text-color: #1F2937;
+  --light-text: #6B7280;
+  --border-color: #E5E7EB;
+}
+
+body {
+  font-family: 'Noto Sans SC', 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* 通用样式 */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.btn {
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* 触摸优化 */
+.touchable {
+  touch-action: manipulation;
+  user-select: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.touchable:active {
+  transform: scale(0.97);
+}
+
+/* 移动端触摸优化 */
+@media (max-width: 768px) {
+  /* 增大点击区域 */
+  a, button {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* 移除移动端点击高亮 */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* 平滑滚动 */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* 禁止双击缩放 */
+  * {
+    touch-action: manipulation;
+  }
+  
+  /* 优化表单输入 */
+  input, textarea, select {
+    font-size: 16px;
+    /* 防止iOS自动缩放 */
+  }
+  
+  /* 优化导航栏 */
+  .fixed {
+    backface-visibility: hidden;
+    transform: translateZ(0);
+  }
+  
+  /* 优化模态框 */
+  .modal-content {
+    max-height: 90vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* 优化卡片触摸效果 */
+  .exhibit-card, .stamp-card, .collection-item {
+    transition: all 0.3s ease;
+  }
+  
+  .exhibit-card:active, .stamp-card:active, .collection-item:active {
+    transform: scale(0.98);
+  }
+  
+  /* 优化按钮触摸效果 */
+  .btn, .nav-btn, .filter-btn, .resonance-btn, .suggestion-btn, .cancel-btn, .send-btn {
+    transition: all 0.2s ease;
+  }
+  
+  .btn:active, .nav-btn:active, .filter-btn:active, .resonance-btn:active, .suggestion-btn:active, .cancel-btn:active, .send-btn:active {
+    transform: scale(0.97);
+  }
+  
+  /* 优化滚动条 */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  /* 优化加载状态 */
+  .loading {
+    font-size: 16px;
+    padding: 2rem;
+    text-align: center;
+  }
+}
+
+/* 滚动优化 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* 主应用样式 */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 头部样式 */
+.app-header {
+  background: linear-gradient(135deg, var(--primary-color), #9333EA);
+  color: white;
+  padding: 2rem 0;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.app-header p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* 导航样式 */
+.main-nav {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  background-color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 64px;
+  z-index: 100;
+}
+
+.nav-btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  background: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: var(--light-text);
+}
+
+.nav-btn:hover {
+  background-color: #F3F4F6;
+  color: var(--text-color);
+}
+
+.nav-btn.active {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+/* 主内容样式 */
+.main-content {
+  flex: 1;
+  padding: 2rem 0;
+}
+
+/* 公开展品墙样式 */
+.public-wall {
+  padding: 0 2rem;
+}
+
+.filter-section {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+  justify-content: center;
+}
+
+.filter-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.filter-btn:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.filter-btn.active {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.exhibits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+/* 展品卡片样式 */
+.exhibit-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  padding: 1.5rem;
+}
+
+.exhibit-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.exhibit-image {
+  width: 100%;
+  height: 200px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.exhibit-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.exhibit-tags {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.tag {
+  padding: 0.25rem 0.75rem;
+  background-color: #F3F4F6;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--light-text);
+}
+
+.exhibit-text {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  color: var(--text-color);
+}
+
+.ai-response {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--light-text);
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+.exhibit-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--light-text);
+}
+
+.resonance-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.resonance-count {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.resonance-btn {
+  padding: 0.5rem 1rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.resonance-btn:hover {
+  background-color: #6D28D9;
+  transform: translateY(-2px);
+}
+
+/* 共鸣模态框样式 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--light-text);
+  transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+  color: var(--text-color);
+}
+
+.exhibit-preview {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background-color: #F9FAFB;
+  border-radius: 12px;
+}
+
+.exhibit-preview .exhibit-text {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.resonance-form {
+  margin-bottom: 1.5rem;
+}
+
+.resonance-form textarea {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  resize: vertical;
+  min-height: 100px;
+  font-family: inherit;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.soften-btn {
+  padding: 0.5rem 1rem;
+  background-color: #F3F4F6;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.soften-btn:hover {
+  background-color: #E5E7EB;
+}
+
+.softened-resonance {
+  margin-top: 1rem;
+  padding: 1rem;
+  background-color: #ECFDF5;
+  border-radius: 12px;
+  border-left: 4px solid var(--farewell-color);
+}
+
+.softened-resonance h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--farewell-color);
+}
+
+.uniqueness-score {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--light-text);
+}
+
+.suggestions-section {
+  margin-bottom: 1.5rem;
+}
+
+.suggestions-section h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.suggestions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.suggestion-btn {
+  padding: 0.75rem 1rem;
+  background-color: #F3F4F6;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.suggestion-btn:hover {
+  background-color: #E5E7EB;
+  transform: translateX(5px);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.cancel-btn {
+  padding: 0.75rem 1.5rem;
+  background-color: #F3F4F6;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.cancel-btn:hover {
+  background-color: #E5E7EB;
+}
+
+.send-btn {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.send-btn:hover {
+  background-color: #6D28D9;
+}
+
+.send-btn:disabled {
+  background-color: #A78BFA;
+  cursor: not-allowed;
+}
+
+/* 共鸣收藏夹样式 */
+.resonance-collection {
+  padding: 0 2rem;
+}
+
+.resonance-collection h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.tag-filter {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+  justify-content: center;
+}
+
+.collections-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.collection-item {
+  background: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.collection-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.resonance-content {
+  margin-bottom: 1rem;
+}
+
+.resonance-text {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+  color: var(--text-color);
+}
+
+.resonance-meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: var(--light-text);
+}
+
+.exhibit-preview {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background-color: #F9FAFB;
+  border-radius: 12px;
+}
+
+.exhibit-preview .exhibit-text {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.style-tags {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.style-tag {
+  padding: 0.25rem 0.75rem;
+  background-color: #F3F4F6;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--light-text);
+}
+
+.no-collections {
+  text-align: center;
+  color: var(--light-text);
+  padding: 4rem 0;
+  font-size: 1.1rem;
+}
+
+/* 情绪邮票样式 */
+.emotion-stamp {
+  padding: 0 2rem;
+}
+
+.emotion-stamp h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.stamps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.stamp-card {
+  background: white;
+  border: 2px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.stamp-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.stamp-emoji {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+}
+
+.stamp-card h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.stamp-card p {
+  font-size: 0.9rem;
+  color: var(--light-text);
+  margin-bottom: 1rem;
+}
+
+.obtained-date {
+  font-size: 0.8rem;
+  color: var(--light-text);
+}
+
+/* 共鸣链模态框样式 */
+.resonance-chain-modal {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 600px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  margin: 2rem auto;
+}
+
+.chain-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.chain-item {
+  display: flex;
+  gap: 1rem;
+  position: relative;
+}
+
+.chain-arrow {
+  width: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.arrow {
+  width: 2px;
+  flex: 1;
+  background-color: var(--border-color);
+  margin-top: 0.5rem;
+}
+
+.chain-content {
+  flex: 1;
+  background-color: #F9FAFB;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.chain-content .resonance-text {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.chain-time {
+  font-size: 0.8rem;
+  color: var(--light-text);
+}
+
+/* 页脚样式 */
+.app-footer {
+  background-color: #1F2937;
+  color: white;
+  text-align: center;
+  padding: 2rem 0;
+  margin-top: 2rem;
+}
+
+.app-footer p {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* 响应式设计 */
+/* 移动设备 - 小屏幕 */
+@media (max-width: 480px) {
+  .exhibits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stamps-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .main-nav {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .nav-btn {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .app-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .app-header p {
+    font-size: 0.9rem;
+  }
+
+  .modal-content {
+    padding: 1.25rem;
+    width: 95%;
+  }
+
+  .public-wall,
+  .resonance-collection,
+  .emotion-stamp {
+    padding: 0 1rem;
+  }
+
+  .exhibit-card {
+    padding: 1rem;
+  }
+
+  .exhibit-image {
+    height: 150px;
+  }
+}
+
+/* 移动设备 - 中等屏幕 */
+@media (min-width: 481px) and (max-width: 768px) {
+  .exhibits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stamps-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+
+  .main-nav {
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+  }
+
+  .app-header h1 {
+    font-size: 2rem;
+  }
+
+  .modal-content {
+    padding: 1.5rem;
+    width: 95%;
+  }
+
+  .public-wall,
+  .resonance-collection,
+  .emotion-stamp {
+    padding: 0 1.5rem;
+  }
+}
+
+/* 平板设备 */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .exhibits-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+
+  .stamps-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+
+  .main-nav {
+    gap: 1.5rem;
+  }
+
+  .app-header h1 {
+    font-size: 2.25rem;
+  }
+}
+
+/* 桌面设备 */
+@media (min-width: 1025px) {
+  .exhibits-grid {
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  }
+
+  .stamps-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+}
